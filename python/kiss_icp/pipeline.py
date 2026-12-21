@@ -142,7 +142,7 @@ class OdometryPipeline:
 
     def _get_frames_timestamps(self):
         return (
-            self._dataset.get_frames_timestamps()
+            self._dataset.get_frames_timestamps()[self._first : self._last]
             if hasattr(self._dataset, "get_frames_timestamps")
             else np.arange(0, self._n_scans, 1.0)
         )
