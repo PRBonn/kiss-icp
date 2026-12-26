@@ -29,6 +29,7 @@ option(USE_SYSTEM_EIGEN3 "Use system pre-installed Eigen" ON)
 option(USE_SYSTEM_SOPHUS "Use system pre-installed Sophus" ON)
 option(USE_SYSTEM_TSL-ROBIN-MAP "Use system pre-installed tsl_robin" ON)
 option(USE_SYSTEM_TBB "Use system pre-installed oneAPI/tbb" ON)
+option(KISS_ICP_BUILD_TESTS "Build C++ unit tests" OFF)
 
 # ccache setup
 if(USE_CCACHE)
@@ -51,3 +52,8 @@ include(cmake/CompilerOptions.cmake)
 add_subdirectory(core)
 add_subdirectory(metrics)
 add_subdirectory(pipeline)
+
+if(KISS_ICP_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests)
+endif()
